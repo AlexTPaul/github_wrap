@@ -102,32 +102,65 @@ export function WrappedLoader({ username, isDemo = false }: WrappedLoaderProps) 
   }
 
   return (
-    <div className="wrapped-grid-bg relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-obsidian px-4 text-center text-white">
-      <div className="pointer-events-none absolute h-80 w-80 rounded-full bg-[#FF2E93]/25 blur-[130px]" />
-      <div className="pointer-events-none absolute h-80 w-80 translate-x-24 rounded-full bg-[#B9FF66]/20 blur-[130px]" />
+    <div className="relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-hidden bg-[#07070B] px-3 py-4 text-white">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF2E93]/20 blur-[140px]" />
 
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }}
-        className="mb-6 h-16 w-16 rounded-full border-4 border-white/15 border-t-[#B9FF66] border-r-[#FF2E93]"
-      />
-
-      <div className="rounded-full border border-white/15 bg-white/10 px-4 py-1.5 font-mono text-xs font-bold text-[#B9FF66]">
-        @{username}
+      {/* Top skeleton bar matching StoryPlayer header */}
+      <div className="relative z-20 flex w-full max-w-[440px] items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 font-mono text-xs font-semibold text-white backdrop-blur-md"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Cancel
+        </Link>
+        <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-bold text-[#B9FF66]">
+          @{username}
+        </span>
       </div>
 
-      <h1 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl">
-        Unwrapping 2026
-      </h1>
+      {/* 9:16 Card-Shaped Skeleton */}
+      <div className="relative z-20 my-auto flex h-[min(720px,calc(100dvh-115px))] aspect-[9/16] max-w-[calc(100vw-24px)] flex-col justify-between overflow-hidden rounded-[28px] border-2 border-white/15 bg-gradient-to-br from-[#12101F] via-[#1C1232] to-[#110D1B] p-6 shadow-[0_25px_80px_rgba(0,0,0,0.7)]">
+        {/* Progress bar skeleton */}
+        <div className="flex gap-1">
+          {Array.from({ length: 10 }).map((_, i) => (
+            <div key={i} className="h-1 flex-1 rounded-full bg-white/15" />
+          ))}
+        </div>
 
-      <motion.p
-        key={msgIndex}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mt-2 font-mono text-xs text-white/75"
-      >
-        {LOADING_MESSAGES[msgIndex]}
-      </motion.p>
+        <div className="my-auto flex flex-col items-center text-center">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            className="mb-6 h-16 w-16 rounded-full border-4 border-white/15 border-t-[#B9FF66] border-r-[#FF2E93]"
+          />
+          <div className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-mono text-xs font-bold text-[#B9FF66]">
+            @{username}
+          </div>
+          <h1 className="mt-4 font-display text-3xl font-extrabold">
+            Unwrapping 2026
+          </h1>
+          <motion.p
+            key={msgIndex}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-2 max-w-[240px] font-mono text-xs text-white/75"
+          >
+            {LOADING_MESSAGES[msgIndex]}
+          </motion.p>
+        </div>
+
+        {/* Skeleton footer blocks */}
+        <div className="space-y-2.5">
+          <div className="h-10 w-full animate-pulse rounded-2xl bg-white/10" />
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="h-14 animate-pulse rounded-2xl bg-white/10" />
+            <div className="h-14 animate-pulse rounded-2xl bg-white/10" />
+          </div>
+        </div>
+      </div>
+
+      <div className="h-3" />
     </div>
   );
 }

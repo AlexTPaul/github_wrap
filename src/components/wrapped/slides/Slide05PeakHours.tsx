@@ -10,53 +10,61 @@ export function Slide05PeakHours({ data }: { data: WrappedData }) {
   const maxBin = Math.max(...distribution, 1);
 
   const vibeHeadline = !hasTimeData
-    ? "You operate in total stealth."
+    ? "Operating in total stealth."
     : nightPct >= 40
       ? "Midnight is your prime time."
       : morningPct >= 40
-        ? "You ship before sunrise."
+        ? "Shipping before sunrise."
         : afternoonPct >= 38
           ? "Peak daylight flow state."
           : "Golden-hour code machine.";
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#230903] via-[#7C2D12] to-[#FF6B35] p-6 text-white">
-      <div className="pointer-events-none -right-14 top-12 absolute h-52 w-52 rounded-full bg-[#FACC15]/25 blur-3xl" />
+    <div className="no-scrollbar relative flex h-full w-full flex-col justify-between overflow-y-auto bg-[#1D0B04] p-5 text-white sm:p-6">
+      <svg
+        viewBox="0 0 400 720"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <circle cx="340" cy="180" r="170" fill="#FF6B35" opacity="0.24" />
+        <circle cx="40" cy="610" r="140" fill="#FACC15" opacity="0.14" />
+      </svg>
+      <div className="noise-overlay pointer-events-none absolute inset-0" />
 
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 pt-4"
+        className="relative z-10 pt-5"
       >
-        <span className="inline-block rounded-full border border-white/25 bg-black/35 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FDE047]">
-          05 · Clockwork
-        </span>
-        <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight">
+        <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FDE047]">
+          05 // Clockwork
+        </div>
+        <h2 className="mt-2 font-display text-3xl font-extrabold leading-[1.02] tracking-tight">
           {vibeHeadline}
         </h2>
       </motion.div>
 
-      {/* Peak Hour Hero Pill */}
+      {/* Peak Hour Hero Callout */}
       <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
+        initial={{ scale: 0.92, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.16 }}
-        className="relative z-10 rounded-3xl border-2 border-black bg-[#FDE047] p-4 text-center text-black shadow-[5px_5px_0px_#000]"
+        transition={{ delay: 0.14 }}
+        className="relative z-10 rounded-3xl bg-gradient-to-r from-[#FF6B35] to-[#FACC15] p-4 text-black shadow-xl"
       >
-        <div className="flex items-center justify-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-black/70">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-black/75">
           <Clock className="h-3.5 w-3.5" />
           Peak Commit Window
         </div>
-        <div className="mt-1 font-display text-3xl font-extrabold">
-          {hasTimeData ? peakLabel : `Favorite: ${data.calendar.favoriteDayOfWeek}`}
+        <div className="mt-1 font-display text-3xl font-extrabold tracking-tight">
+          {hasTimeData ? peakLabel : `Top Day: ${data.calendar.favoriteDayOfWeek}`}
         </div>
       </motion.div>
 
       {/* 24-Hour Equalizer Bars */}
-      <div className="relative z-10 rounded-3xl border border-white/20 bg-black/35 p-4 backdrop-blur-md">
-        <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-white/70">
-          <span>24-Hour Commit Equalizer</span>
-          <span>Local Author Time</span>
+      <div className="relative z-10 rounded-3xl border border-white/10 bg-black/45 p-4">
+        <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-white/65">
+          <span>24h Commit Equalizer</span>
+          <span>Author Local Time</span>
         </div>
 
         <div className="flex h-28 items-end gap-[3px]">
@@ -70,13 +78,13 @@ export function Slide05PeakHours({ data }: { data: WrappedData }) {
                 key={hour}
                 initial={{ height: "6%" }}
                 animate={{ height: `${pct}%` }}
-                transition={{ delay: 0.2 + hour * 0.015, duration: 0.45 }}
+                transition={{ delay: 0.18 + hour * 0.015, duration: 0.45 }}
                 title={`${hour}:00 (${count} commits)`}
-                className={`flex-1 rounded-t-sm ${
+                className={`flex-1 rounded-full ${
                   isPeak
                     ? "bg-[#B9FF66] shadow-[0_0_12px_#B9FF66]"
                     : count > 0
-                      ? "bg-[#FDBA74]/85"
+                      ? "bg-[#FB923C]/90"
                       : "bg-white/15"
                 }`}
               />
@@ -84,7 +92,7 @@ export function Slide05PeakHours({ data }: { data: WrappedData }) {
           })}
         </div>
 
-        <div className="mt-1.5 flex justify-between font-mono text-[9px] text-white/60">
+        <div className="mt-2 flex justify-between font-mono text-[9px] text-white/55">
           <span>12 AM</span>
           <span>6 AM</span>
           <span>12 PM</span>
@@ -103,13 +111,13 @@ export function Slide05PeakHours({ data }: { data: WrappedData }) {
         ].map((q) => (
           <div
             key={q.label}
-            className="rounded-2xl border border-white/15 bg-black/30 px-2 py-2.5 text-center"
+            className="rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-2.5 text-center"
           >
             <div className="text-base">{q.emoji}</div>
             <div className="mt-0.5 font-display text-base font-extrabold">
               {hasTimeData ? `${q.val}%` : "—"}
             </div>
-            <div className="font-mono text-[9px] uppercase text-white/65">
+            <div className="font-mono text-[9px] uppercase text-white/60">
               {q.label}
             </div>
           </div>
@@ -118,4 +126,3 @@ export function Slide05PeakHours({ data }: { data: WrappedData }) {
     </div>
   );
 }
-

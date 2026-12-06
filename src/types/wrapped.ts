@@ -67,7 +67,6 @@ export interface PersonalityResult {
   tagline: string;
   gradient: [string, string, string];
   accentColor: string;
-  receipts: string[];
   dna: {
     clock: DnaAxis;
     cadence: DnaAxis;

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   ),
   title: "GitHub Wrapped 2026 — Your Year in Code",
   description:
-    "Unwrap your 2026 GitHub story. Username-only, Spotify Wrapped style interactive slides, Developer Personality card, and instant PNG export.",
+    "Unwrap your 2026 GitHub story. Username-only interactive 10-slide year-in-review, Developer Personality card, and instant PNG export.",
 };
 
 export default function RootLayout({

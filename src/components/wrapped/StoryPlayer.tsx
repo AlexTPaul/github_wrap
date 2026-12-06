@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -41,13 +41,32 @@ const AMBIENT_COLORS = [
   "#B9FF66",
 ];
 
+const SLIDE_TITLES = [
+  "01 · Intro",
+  "02 · Total Output",
+  "03 · Level Up",
+  "04 · Coding Eras",
+  "05 · Peak Hours",
+  "06 · Top Genres",
+  "07 · Top Track",
+  "08 · Archeology",
+  "09 · Personality",
+  "10 · Summary",
+];
+
 export function StoryPlayer({ data }: { data: WrappedData }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [isHolding, setIsHolding] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  const isActionSlide = index >= 8; // Pause auto-advance on Personality & Summary download slides
+  const pressStartRef = useRef<number>(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const ignoreNextClickRef = useRef(false);
+
+  const isActionSlide = index === TOTAL_SLIDES - 1;
+  const effectivePaused = paused || isHolding || isActionSlide;
 
   const goNext = useCallback(() => {
     setIndex((prev) => {
@@ -78,7 +97,7 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
 
   // Auto-advance timer
   useEffect(() => {
-    if (paused || isActionSlide) return;
+    if (effectivePaused) return;
 
     const tickMs = 50;
     const timer = setInterval(() => {
@@ -93,7 +112,7 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
     }, tickMs);
 
     return () => clearInterval(timer);
-  }, [paused, isActionSlide, goNext]);
+  }, [effectivePaused, goNext]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -113,7 +132,43 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goNext, goPrev]);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button, a")) return;
+    pressStartRef.current = performance.now();
+    touchStartRef.current = { x: e.clientX, y: e.clientY };
+    setIsHolding(true);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    setIsHolding(false);
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    const heldMs = performance.now() - pressStartRef.current;
+
+    // Horizontal swipe navigation
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      ignoreNextClickRef.current = true;
+      if (dx < 0) goNext();
+      else goPrev();
+      return;
+    }
+
+    // Long press to read: do not advance when user releases finger/mouse
+    if (heldMs > 220) {
+      ignoreNextClickRef.current = true;
+    }
+  };
+
   const handleStageTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button, a")) return;
+    if (ignoreNextClickRef.current) {
+      ignoreNextClickRef.current = false;
+      return;
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width;
     if (relX < 0.34) {
@@ -170,6 +225,11 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
         </Link>
 
         <div className="flex items-center gap-2">
+          {isHolding && !isActionSlide && (
+            <span className="rounded-full border border-white/25 bg-black/70 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-white">
+              PAUSED
+            </span>
+          )}
           {data.dataSource === "demo" && (
             <span className="rounded-full border border-[#FACC15]/40 bg-[#FACC15]/15 px-2.5 py-1 font-mono text-[10px] font-bold text-[#FACC15]">
               SAMPLE DECK
@@ -203,7 +263,7 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
             aria-label={paused ? "Resume story" : "Pause story"}
             className="rounded-full border border-white/15 bg-white/10 p-2 text-white transition hover:bg-white/20"
           >
-            {paused || isActionSlide ? (
+            {effectivePaused ? (
               <Play className="h-3.5 w-3.5 text-[#B9FF66]" />
             ) : (
               <Pause className="h-3.5 w-3.5" />
@@ -227,14 +287,16 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
         {/* Story Card Container */}
         <div
           onClick={handleStageTap}
-          onMouseDown={() => setPaused(true)}
-          onMouseUp={() => setPaused(false)}
-          onTouchStart={() => setPaused(true)}
-          onTouchEnd={() => setPaused(false)}
-          className="relative h-[min(720px,calc(100dvh-115px))] aspect-[9/16] max-w-[calc(100vw-24px)] cursor-pointer select-none overflow-hidden rounded-[28px] border-2 border-white/20 bg-black shadow-[0_25px_80px_rgba(0,0,0,0.7)]"
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            setIsHolding(false);
+            touchStartRef.current = null;
+          }}
+          className="relative h-[min(720px,calc(100dvh-115px))] aspect-[9/16] max-w-[calc(100vw-24px)] touch-pan-y cursor-pointer select-none overflow-hidden rounded-[28px] border-2 border-white/20 bg-black shadow-[0_25px_80px_rgba(0,0,0,0.7)]"
         >
           {/* Segmented Top Progress Bar */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex gap-1 px-3 pt-3">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex gap-1 bg-gradient-to-b from-black/45 to-transparent px-3 pb-3 pt-3">
             {Array.from({ length: TOTAL_SLIDES }).map((_, i) => {
               const widthPct =
                 i < index ? 100 : i === index ? (isActionSlide ? 100 : progress) : 0;
@@ -284,11 +346,13 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
             key={i}
             type="button"
             onClick={() => jumpTo(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            className={`h-2 rounded-full transition-all ${i === index
-              ? "w-6 bg-[#B9FF66]"
-              : "w-2 bg-white/25 hover:bg-white/50"
-              }`}
+            title={SLIDE_TITLES[i]}
+            aria-label={`Go to ${SLIDE_TITLES[i]}`}
+            className={`h-2 rounded-full transition-all ${
+              i === index
+                ? "w-6 bg-[#B9FF66]"
+                : "w-2 bg-white/25 hover:bg-white/50"
+            }`}
           />
         ))}
       </footer>

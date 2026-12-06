@@ -679,30 +679,8 @@ export function computePersonality(params: {
 
   const bp = PERSONALITIES[bestId];
 
-  const receipts: string[] = [];
-  if (hourly.hasTimeData) {
-    if (bestId === "night-owl") receipts.push(`${hourly.nightPct}% commits after 9 PM`);
-    else if (bestId === "dawn-shipper") receipts.push(`${hourly.morningPct}% morning commits`);
-    else receipts.push(`Peak hour: ${hourly.peakLabel}`);
-  }
-  if (bestId === "weekend-warrior") {
-    receipts.push(`${calendar.weekendPct}% weekend output`);
-  } else {
-    receipts.push(`${calendar.longestStreak.count}-day longest streak`);
-  }
-  if (bestId === "open-source-explorer") {
-    receipts.push(`${totals.externalReposCount} external repos`);
-  } else if (bestId === "merge-machine") {
-    receipts.push(`${totals.pullRequests} PRs · ${totals.reviews} reviews`);
-  } else if (bestId === "project-architect") {
-    receipts.push(`${starterStats.createdIn2026Count} new 2026 repos`);
-  } else {
-    receipts.push(`${calendar.activeDays} active days`);
-  }
-
   return {
     ...bp,
-    receipts: receipts.slice(0, 3),
     dna: {
       clock: { label: clockLabel, score: nightLean, left: "Early Bird", right: "Night Owl" },
       cadence: { label: cadenceLabel, score: cadenceScore, left: "Burst", right: "Steady" },

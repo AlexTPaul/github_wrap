@@ -176,7 +176,7 @@ test("computePersonality selects Night Owl when night commit share dominates", (
 
   assert.equal(personality.id, "night-owl");
   assert.equal(personality.emoji, "🌙");
-  assert.ok(personality.receipts.length > 0);
+  assert.equal(personality.dna.clock.label, "Night Owl");
 });
 
 test("computePersonality does not let moderate PR volume override strong Night Owl signal", () => {
