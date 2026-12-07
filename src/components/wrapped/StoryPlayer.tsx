@@ -9,10 +9,7 @@ import {
   ChevronRight,
   Pause,
   Play,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
-import { playSlideChime } from "@/lib/wrapped/sound";
 import type { WrappedData } from "@/types/wrapped";
 import { Slide01Intro } from "./slides/Slide01Intro";
 import { Slide02Output } from "./slides/Slide02Output";
@@ -58,7 +55,6 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [progress, setProgress] = useState(0);
 
   const pressStartRef = useRef<number>(0);
@@ -69,31 +65,19 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
   const effectivePaused = paused || isHolding || isActionSlide;
 
   const goNext = useCallback(() => {
-    setIndex((prev) => {
-      const next = prev < TOTAL_SLIDES - 1 ? prev + 1 : prev;
-      if (next !== prev) playSlideChime(next, soundEnabled);
-      return next;
-    });
+    setIndex((prev) => (prev < TOTAL_SLIDES - 1 ? prev + 1 : prev));
     setProgress(0);
-  }, [soundEnabled]);
+  }, []);
 
   const goPrev = useCallback(() => {
-    setIndex((prev) => {
-      const next = prev > 0 ? prev - 1 : 0;
-      if (next !== prev) playSlideChime(next, soundEnabled);
-      return next;
-    });
+    setIndex((prev) => (prev > 0 ? prev - 1 : 0));
     setProgress(0);
-  }, [soundEnabled]);
+  }, []);
 
-  const jumpTo = useCallback(
-    (target: number) => {
-      setIndex(target);
-      setProgress(0);
-      playSlideChime(target, soundEnabled);
-    },
-    [soundEnabled],
-  );
+  const jumpTo = useCallback((target: number) => {
+    setIndex(target);
+    setProgress(0);
+  }, []);
 
   // Auto-advance timer
   useEffect(() => {
@@ -243,19 +227,6 @@ export function StoryPlayer({ data }: { data: WrappedData }) {
               PUBLIC REST
             </span>
           )}
-
-          <button
-            type="button"
-            onClick={() => setSoundEnabled((s) => !s)}
-            aria-label={soundEnabled ? "Mute chimes" : "Enable chimes"}
-            className="rounded-full border border-white/15 bg-white/10 p-2 text-white transition hover:bg-white/20"
-          >
-            {soundEnabled ? (
-              <Volume2 className="h-3.5 w-3.5 text-[#B9FF66]" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5 text-white/70" />
-            )}
-          </button>
 
           <button
             type="button"
