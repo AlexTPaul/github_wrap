@@ -703,30 +703,22 @@ export function computeAuraAndAlbum(params: {
   const c2 = languages[1]?.color || "#FF2E93";
   const c3 = personality.accentColor || "#00F5D4";
 
-  const moodWord1 =
+  const prefix =
     hourly.nightPct >= 40
-      ? "Midnight"
+      ? "After-Hours"
       : hourly.morningPct >= 40
-        ? "Sunrise"
-        : "Neon";
-  const moodWord2 =
-    personality.id === "consistent-builder"
-      ? "Momentum"
-      : personality.id === "open-source-explorer"
-        ? "Orbit"
-        : personality.id === "weekend-warrior"
-          ? "Voltage"
-          : "Hyperfocus";
+        ? "Early-Morning"
+        : "Shipped in";
 
   const mainLang = languages[0]?.name || "Code";
 
   return {
     aura: {
-      title: `${moodWord1} ${moodWord2}`,
+      title: "2026 Contribution Graph",
       colors: [c1, c2, c3],
     },
     album: {
-      title: `${moodWord1} ${mainLang} Vol. '26`,
+      title: `${prefix} ${mainLang}`,
     },
   };
 }
