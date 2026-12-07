@@ -59,9 +59,19 @@ export function Slide01Intro({ data }: { data: WrappedData }) {
         transition={{ duration: 0.4 }}
         className="relative z-10 flex items-center justify-between pt-5"
       >
-        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/90">
-          GitHub // Wrapped
-        </span>
+        <div className="flex items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="GitHub Wrapped"
+            width={20}
+            height={20}
+            className="h-5 w-5 rounded-[5px] shadow-sm"
+          />
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-white/90">
+            GitHub // Wrapped
+          </span>
+        </div>
         <span className="rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] font-extrabold tracking-wider text-[#B9FF66]">
           2026
         </span>

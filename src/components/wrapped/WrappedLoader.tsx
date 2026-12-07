@@ -129,11 +129,21 @@ export function WrappedLoader({ username, isDemo = false }: WrappedLoaderProps) 
         </div>
 
         <div className="my-auto flex flex-col items-center text-center">
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="mb-6 h-16 w-16 rounded-full border-4 border-white/15 border-t-[#B9FF66] border-r-[#FF2E93]"
-          />
+          <div className="relative mb-6 flex h-16 w-16 items-center justify-center">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 rounded-full border-4 border-white/15 border-t-[#B9FF66] border-r-[#FF2E93]"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="GitHub Wrapped"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-[7px]"
+            />
+          </div>
           <div className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-mono text-xs font-bold text-[#B9FF66]">
             @{username}
           </div>

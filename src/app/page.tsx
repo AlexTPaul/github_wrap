@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Github, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { validateGithubUsername } from "@/lib/wrapped/calculators";
 
 interface UserPreview {
@@ -96,7 +96,14 @@ export default function HomePage() {
       {/* Minimal Header */}
       <header className="relative z-10 mx-auto flex w-full max-w-4xl items-center justify-between">
         <div className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
-          <Github className="h-4 w-4 text-[#B9FF66]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="GitHub Wrapped"
+            width={28}
+            height={28}
+            className="h-7 w-7 shrink-0 rounded-[7px]"
+          />
           <span className="font-mono text-xs tracking-wider text-white/90">
             github-wrapped
           </span>
@@ -171,8 +178,16 @@ export default function HomePage() {
         </form>
       </section>
 
-      <footer className="relative z-10 mx-auto w-full max-w-4xl text-center font-mono text-[11px] text-white/30">
-        Public GitHub profiles · 2026
+      <footer className="relative z-10 mx-auto w-full max-w-4xl text-center font-mono text-[11px] text-white/35">
+        Public GitHub profiles · 2026 · Built by{" "}
+        <a
+          href="https://github.com/AlexTPaul"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/65 underline decoration-white/20 underline-offset-4 transition hover:text-[#B9FF66] hover:decoration-[#B9FF66]/60"
+        >
+          @AlexTPaul
+        </a>
       </footer>
     </main>
   );
