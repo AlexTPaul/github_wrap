@@ -1,34 +1,51 @@
-# GitHub Wrapped 2026
+<div align="center">
+  <img src="public/logo.png" alt="GitHub Wrapped 2026 Logo" width="76" height="76" />
+  <h1>GitHub Wrapped 2026</h1>
+  <p><strong>Your year in commits, unwrapped.</strong></p>
+  <p>
+    A zero-login, username-only 10-slide year-in-review for GitHub developers.
+  </p>
+</div>
 
-A username-only, Spotify Wrapped–style interactive 10-slide year-in-review for GitHub developers.
+<p align="center">
+  <img src="docs/images/landing-page.jpg" alt="GitHub Wrapped 2026 Landing Page" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/story-slides.jpg" alt="Interactive 9:16 Story Slides" />
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/summary-poster.jpg" alt="Shareable Summary Poster" />
+    </td>
+  </tr>
+</table>
 
 ## Features
-- **Zero-Login Username Lookup** — Enter any GitHub handle or try instant sample decks (`maya-builds`, `alex-oss`, `sam-weekends`).
-- **10 Interactive Story Slides** — Tap-to-advance 9:16 story cards with keyboard navigation, auto-advance progress bars, and optional Web Audio synth chimes.
-- **Year-over-Year & Coding Eras** — 2025 vs. 2026 growth comparison, Jan–Dec waveform, MVP Month, Longest Streak, and Longest "Touch-Grass" break.
-- **24-Hour Clock & Commit Archeology** — Peak coding hour in local commit timezone, `+`/`−` line balance, biggest/shortest commits, and Chaos Score.
-- **Collectible Developer Personality Card** — 8 archetypes (*The Night Owl*, *The Consistent Builder*, *The Open Source Explorer*, *The Project Architect*, *The Weekend Warrior*, and more) with 4-axis Dev DNA + Proof Receipts.
-- **1-Click PNG Export & Shareable URL** — Download standalone PNGs of your Personality Card or 2026 Aura Album Summary, plus dynamic `/u/[username]` Open Graph images.
+- **Zero-Login Lookup:** Enter any public GitHub username or try sample decks (`maya-builds`, `alex-oss`, `sam-weekends` via `?demo=1`).
+- **10 Interactive Slides:** Tap, swipe, or use keyboard arrows to explore your 2026 output, 2025 comparison, streaks, Touch-Grass breaks, peak coding hours, top languages, flagship repos, and commit archeology.
+- **Developer Personality & Dev DNA:** Unlock 1 of 8 archetypes paired with a 4-axis Dev DNA breakdown.
+- **PNG Export & Share Cards:** Export your summary poster as a 2× PNG (`html-to-image`) and share `/u/[username]` links with dynamic Open Graph previews.
+- **GraphQL + REST Fallback:** Uses GitHub GraphQL with `GITHUB_TOKENS` for full-year data, or falls back automatically to public REST endpoints.
 
-## Setup
+## Built With
+Next.js 15 · React 19 · TypeScript · Tailwind CSS · Framer Motion · `html-to-image` · `canvas-confetti`
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Configure environment variables (recommended for full GitHub GraphQL stats, streaks, and 2025 comparison):
-   ```bash
-   cp .env.example .env.local
-   ```
-   Add one or more comma-separated GitHub Personal Access Tokens to `GITHUB_TOKENS` (no special scopes are needed for public profiles). Without a token, the app still runs using public REST fallback + instant sample decks.
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+## Quick Start
 
-## Scripts
-- `npm run dev` — Start local dev server
-- `npm run build` — Production build
-- `npm run typecheck` — Run TypeScript compiler check
-- `npm run lint` — Run ESLint
-- `npm test` — Run calculator unit tests
+```bash
+npm install
+cp .env.example .env.local   # Optional: add GITHUB_TOKENS for full GraphQL stats
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+**Scripts:** `npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test`
+
+---
+
+<p align="center">
+  Built by <a href="https://github.com/AlexTPaul">@AlexTPaul</a>
+</p>
